@@ -208,9 +208,9 @@ export default function BookingSection() {
         {/* Right Image Column */}
         <div className="relative flex flex-col items-center lg:col-span-6 lg:items-end">
           <img
-            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"
+            src="/booking-patient.png"
             alt="Smiling patient booking an appointment on her phone"
-            className="h-[360px] w-full max-w-md object-cover object-top sm:h-[440px] lg:h-[500px]"
+            className="h-[420px] w-full max-w-xl object-contain object-bottom sm:h-[500px] lg:h-[580px] xl:h-[620px]"
           />
         </div>
       </div>
