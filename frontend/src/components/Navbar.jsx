@@ -11,7 +11,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white">
+    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="flex w-full items-center justify-between px-6 py-5 sm:px-10 lg:px-14">
         {/* Brand Logo */}
         <a href="#" className="flex items-center gap-3">
@@ -45,7 +45,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Nav Links with Hover Scale & Underline */}
-        <nav className="hidden lg:ml-auto lg:mr-8 lg:flex items-center gap-8 text-sm font-medium text-slate-700">
+        <nav className="hidden lg:ml-auto lg:mr-8 lg:flex items-center gap-8 text-base font-medium text-slate-700">
           {NAV_LINKS.map((item) => (
             <a
               key={item.label}
