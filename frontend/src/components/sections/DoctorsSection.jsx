@@ -1,0 +1,57 @@
+const DOCTORS = [
+  {
+    name: 'Dr. Maya Patel, DDS',
+    role: 'Lead Cosmetic & Restorative Dentist',
+    experience: '12+ years experience • NYU College of Dentistry',
+  },
+  {
+    name: 'Dr. Ethan Brooks, DMD',
+    role: 'Orthodontist & Airway Specialist',
+    experience: '9+ years experience • University of Pennsylvania',
+  },
+  {
+    name: 'Dr. Sofia Alvarez, DDS',
+    role: 'Pediatric & Preventive Dentist',
+    experience: '10+ years experience • UCSF School of Dentistry',
+  },
+]
+
+export default function DoctorsSection() {
+  return (
+    <section
+      id="doctors"
+      className="border-y border-slate-200/80 bg-white/60 py-20"
+    >
+      <div className="w-full px-6 sm:px-10 lg:px-14">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#004B50]">
+            Meet Our Team
+          </p>
+          <h2 className="mt-2 text-3xl font-light tracking-tight text-slate-900">
+            Experienced, compassionate specialists
+          </h2>
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {DOCTORS.map((doc) => (
+            <div
+              key={doc.name}
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#004B50]/10 text-[#004B50] font-semibold text-lg">
+                {doc.name.split(' ')[1][0]}
+              </div>
+              <h3 className="mt-4 text-lg font-medium text-slate-900">
+                {doc.name}
+              </h3>
+              <p className="mt-1 text-sm font-medium text-[#004B50]">
+                {doc.role}
+              </p>
+              <p className="mt-3 text-xs text-slate-500">{doc.experience}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
