@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion'
+
 const TESTIMONIALS = [
   {
     quote:
@@ -25,19 +27,29 @@ export default function TestimonialsSection() {
       id="testimonials"
       className="w-full px-6 py-20 sm:px-10 lg:px-14"
     >
-      <div className="max-w-2xl">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.5 }}
+        className="max-w-2xl"
+      >
         <p className="text-xs font-semibold uppercase tracking-widest text-[#004B50]">
           Patient Stories
         </p>
         <h2 className="mt-2 text-3xl font-light tracking-tight text-slate-900">
           Trusted by families across the community
         </h2>
-      </div>
+      </motion.div>
 
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {TESTIMONIALS.map((item) => (
-          <blockquote
+        {TESTIMONIALS.map((item, idx) => (
+          <motion.blockquote
             key={item.author}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.5, delay: idx * 0.1, ease: 'easeOut' }}
             className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
           >
             <p className="text-sm leading-relaxed text-slate-700">
@@ -49,7 +61,7 @@ export default function TestimonialsSection() {
               </div>
               <div className="text-xs text-slate-500">{item.visit}</div>
             </footer>
-          </blockquote>
+          </motion.blockquote>
         ))}
       </div>
     </section>
