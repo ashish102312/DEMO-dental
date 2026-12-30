@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion'
+
 const DOCTORS = [
   {
     name: 'Dr. Maya Patel, DDS',
@@ -23,19 +25,29 @@ export default function DoctorsSection() {
       className="border-y border-slate-200/80 bg-white/60 py-20"
     >
       <div className="w-full px-6 sm:px-10 lg:px-14">
-        <div className="max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.5 }}
+          className="max-w-2xl"
+        >
           <p className="text-xs font-semibold uppercase tracking-widest text-[#004B50]">
             Meet Our Team
           </p>
           <h2 className="mt-2 text-3xl font-light tracking-tight text-slate-900">
             Experienced, compassionate specialists
           </h2>
-        </div>
+        </motion.div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {DOCTORS.map((doc) => (
-            <div
+          {DOCTORS.map((doc, idx) => (
+            <motion.div
               key={doc.name}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.5, delay: idx * 0.1, ease: 'easeOut' }}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#004B50]/10 text-[#004B50] font-semibold text-lg">
@@ -48,7 +60,7 @@ export default function DoctorsSection() {
                 {doc.role}
               </p>
               <p className="mt-3 text-xs text-slate-500">{doc.experience}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
