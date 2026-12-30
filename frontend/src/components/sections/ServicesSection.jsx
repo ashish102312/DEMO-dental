@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion'
+
 const SERVICES = [
   {
     title: 'Airway-Focused Orthodontics',
@@ -40,7 +42,13 @@ const SERVICES = [
 export default function ServicesSection() {
   return (
     <section id="services" className="w-full px-6 py-20 sm:px-10 lg:px-14">
-      <div className="max-w-2xl">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.5 }}
+        className="max-w-2xl"
+      >
         <p className="text-xs font-semibold uppercase tracking-widest text-[#004B50]">
           Our Services
         </p>
@@ -51,12 +59,16 @@ export default function ServicesSection() {
           Thoughtful, evidence-based treatments tailored to your comfort and
           long-term health.
         </p>
-      </div>
+      </motion.div>
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {SERVICES.map((service) => (
-          <div
+        {SERVICES.map((service, idx) => (
+          <motion.div
             key={service.title}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.5, delay: idx * 0.08, ease: 'easeOut' }}
             className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#004B50]/50 hover:shadow-md transition-all"
           >
             <span className="inline-block rounded-full bg-[#004B50]/10 px-3 py-1 text-xs font-medium text-[#004B50]">
@@ -68,7 +80,7 @@ export default function ServicesSection() {
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               {service.description}
             </p>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>
