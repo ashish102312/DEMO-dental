@@ -1,0 +1,76 @@
+const SERVICES = [
+  {
+    title: 'Airway-Focused Orthodontics',
+    description:
+      'Gentle expansion and alignment designed to support healthy breathing, sleep, and facial balance.',
+    tag: 'Airway',
+  },
+  {
+    title: 'Clear Aligners & Braces',
+    description:
+      'Discreet orthodontic solutions tailored for teens and adults to align your bite comfortably.',
+    tag: 'Orthodontics',
+  },
+  {
+    title: 'General & Preventive Care',
+    description:
+      'Comprehensive exams, digital X-rays, gentle cleanings, and personalized oral health plans.',
+    tag: 'Routine',
+  },
+  {
+    title: 'Teeth Whitening',
+    description:
+      'In-office and take-home whitening treatments for a noticeably brighter, natural-looking smile.',
+    tag: 'Cosmetic',
+  },
+  {
+    title: 'Pediatric Dentistry',
+    description:
+      'Calm, kid-friendly visits designed to build lifelong healthy habits without dental anxiety.',
+    tag: 'Family',
+  },
+  {
+    title: 'Same-Day Emergency Care',
+    description:
+      'Prompt relief for toothaches, chipped teeth, and urgent dental issues when you need it most.',
+    tag: 'Urgent',
+  },
+]
+
+export default function ServicesSection() {
+  return (
+    <section id="services" className="w-full px-6 py-20 sm:px-10 lg:px-14">
+      <div className="max-w-2xl">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#004B50]">
+          Our Services
+        </p>
+        <h2 className="mt-2 text-3xl font-light tracking-tight text-slate-900">
+          Complete dental &amp; airway care under one roof
+        </h2>
+        <p className="mt-3 text-slate-600">
+          Thoughtful, evidence-based treatments tailored to your comfort and
+          long-term health.
+        </p>
+      </div>
+
+      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map((service) => (
+          <div
+            key={service.title}
+            className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#004B50]/50 hover:shadow-md transition-all"
+          >
+            <span className="inline-block rounded-full bg-[#004B50]/10 px-3 py-1 text-xs font-medium text-[#004B50]">
+              {service.tag}
+            </span>
+            <h3 className="mt-4 text-lg font-medium text-slate-900 group-hover:text-[#004B50] transition-colors">
+              {service.title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              {service.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
