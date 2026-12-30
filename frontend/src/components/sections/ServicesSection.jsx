@@ -69,9 +69,9 @@ export default function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.5, delay: idx * 0.08, ease: 'easeOut' }}
-            className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#004B50]/50 hover:shadow-md transition-all"
+            className="group relative rounded-none border border-slate-200 border-t-4 border-t-transparent bg-white p-7 shadow-sm hover:-translate-y-1.5 hover:border-[#004B50]/40 hover:border-t-[#004B50] hover:shadow-lg transition-all duration-300"
           >
-            <span className="inline-block rounded-full bg-[#004B50]/10 px-3 py-1 text-xs font-medium text-[#004B50]">
+            <span className="inline-block rounded-none bg-[#004B50]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#004B50] group-hover:bg-[#004B50] group-hover:text-[#FAF8F5] transition-colors">
               {service.tag}
             </span>
             <h3 className="mt-4 text-lg font-medium text-slate-900 group-hover:text-[#004B50] transition-colors">
