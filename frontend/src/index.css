@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@keyframes pendulum {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.animate-pendulum {
+  transform-origin: top center;
+  animation: pendulum 1.8s ease-in-out infinite;
+}
