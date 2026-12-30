@@ -48,7 +48,7 @@ export default function DoctorsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.5, delay: idx * 0.1, ease: 'easeOut' }}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              className="group rounded-none border border-slate-200 border-t-4 border-t-transparent bg-white p-7 shadow-sm hover:-translate-y-1.5 hover:border-[#004B50]/40 hover:border-t-[#004B50] hover:shadow-lg transition-all duration-300"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#004B50]/10 text-[#004B50] font-semibold text-lg">
                 {doc.name.split(' ')[1][0]}
