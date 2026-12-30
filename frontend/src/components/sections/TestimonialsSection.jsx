@@ -1,0 +1,57 @@
+const TESTIMONIALS = [
+  {
+    quote:
+      'The most gentle cleaning I have ever had. Everything was explained clearly and there were zero surprise fees.',
+    author: 'Rachel M.',
+    visit: 'Routine Checkup',
+  },
+  {
+    quote:
+      'I finished my clear aligner treatment in 7 months and could not be happier with the results.',
+    author: 'Daniel K.',
+    visit: 'Clear Aligners',
+  },
+  {
+    quote:
+      'My kids actually look forward to going to the dentist now. The whole team is warm and patient.',
+    author: 'Priya S.',
+    visit: 'Pediatric Care',
+  },
+]
+
+export default function TestimonialsSection() {
+  return (
+    <section
+      id="testimonials"
+      className="w-full px-6 py-20 sm:px-10 lg:px-14"
+    >
+      <div className="max-w-2xl">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#004B50]">
+          Patient Stories
+        </p>
+        <h2 className="mt-2 text-3xl font-light tracking-tight text-slate-900">
+          Trusted by families across the community
+        </h2>
+      </div>
+
+      <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {TESTIMONIALS.map((item) => (
+          <blockquote
+            key={item.author}
+            className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+          >
+            <p className="text-sm leading-relaxed text-slate-700">
+              “{item.quote}”
+            </p>
+            <footer className="mt-6 border-t border-slate-100 pt-4">
+              <div className="text-sm font-medium text-slate-900">
+                {item.author}
+              </div>
+              <div className="text-xs text-slate-500">{item.visit}</div>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </section>
+  )
+}
