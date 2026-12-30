@@ -50,7 +50,7 @@ export default function TestimonialsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.5, delay: idx * 0.1, ease: 'easeOut' }}
-            className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            className="group flex flex-col justify-between rounded-none border border-slate-200 border-t-4 border-t-transparent bg-white p-7 shadow-sm hover:-translate-y-1.5 hover:border-[#004B50]/40 hover:border-t-[#004B50] hover:shadow-lg transition-all duration-300"
           >
             <p className="text-sm leading-relaxed text-slate-700">
               “{item.quote}”
